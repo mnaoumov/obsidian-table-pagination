@@ -1,0 +1,11 @@
+{
+  "author": "mnaoumov",
+  "authorUrl": "https://github.com/mnaoumov/",
+  "description": "Pages big Markdown tables in Reading view and Live Preview, so notes holding them open fast.",
+  "fundingUrl": "https://www.buymeacoffee.com/mnaoumov",
+  "id": "table-pagination",
+  "isDesktopOnly": false,
+  "minAppVersion": "1.15.1",
+  "name": "Table Pagination",
+  "version": "0.0.0"
+}

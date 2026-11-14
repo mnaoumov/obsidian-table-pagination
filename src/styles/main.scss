@@ -1,0 +1,29 @@
+/**
+ * See default library styles: https://github.com/mnaoumov/obsidian-lib/blob/main/src/styles/main.scss
+ */
+
+.table-pagination-pager {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  margin-block: var(--size-4-2);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+
+  &.is-loading {
+    opacity: 0.6;
+  }
+}
+
+.table-pagination-range {
+  margin-inline-end: var(--size-4-2);
+}
+
+.table-pagination-page-input {
+  width: 5em;
+}
+
+.table-pagination-live-preview {
+  padding-block: var(--size-4-1);
+}
