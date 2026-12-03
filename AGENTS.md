@@ -17,4 +17,6 @@ Measured on Obsidian 1.15.1 before the plugin was built: opening one 5,000-row t
 
 ## Validation
 
-The standard gate and the no-app demo-vault coverage suite. The desktop and Android integration suites, the desktop-performance suite and the demo-vault button suite need a real Obsidian.
+The standard gate and the no-app demo-vault coverage suite. The cross-platform integration suite (desktop and Android), the desktop-performance suite and the demo-vault button suite drive a real Obsidian; the demo-vault suite also needs `CodeScript Toolkit` in `demo-vault/.obsidian/plugins/`, which opening `demo-vault/` in Obsidian once installs.
+
+A release runs the no-app and demo-vault suites but not `test:integration:desktop` or `test:integration:android`, so run those by hand. `npm run capture:screenshots` rewrites `images/screenshots/`, which the README shows. The frames carry no burned-in caption, so the caption is the README alt text.
