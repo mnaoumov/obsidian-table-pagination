@@ -6,6 +6,19 @@ Pages big Markdown tables in Reading view and Live Preview, so notes holding the
 
 Obsidian turns a Markdown table into HTML in one step whose cost grows with the square of its rows, so a note holding a table of a few thousand rows takes seconds to open, in Reading view and in Live Preview alike. `Table Pagination` shows any table over a row threshold (200 rows by default) one page at a time (50 rows by default), with first, previous, next and last buttons, a page number box and **Show all**. It cuts the extra rows before Obsidian renders them, so a note with a 5,000-row table opens in under 2 seconds instead of 13 to 17. The note itself is never changed. In Live Preview, **Edit table** hands the table back to Obsidian's table editor. A note can override every setting in its frontmatter, under `tablePagination`.
 
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-table-pagination/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="A table of 5,000 rows shown one page at a time in Reading view" width="600"></a>
+
+<details>
+<summary>More screenshots</summary>
+
+<a href="https://github.com/mnaoumov/obsidian-table-pagination/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="The same table paged in Live Preview, with the Edit table button" width="600"></a>
+
+</details>
+
+<!-- markdownlint-enable MD033 -->
+
 ## Demo vault
 
 **The documentation is a demo vault.** Every feature has a note that explains what it does and why you would want it, with a button you can press to watch it happen.
@@ -20,11 +33,7 @@ A copy of the vault ships with every release. You can access it via any of the f
 
 ## See also
 
-[My other Obsidian resources](https://github.com/mnaoumov/obsidian-resources)
-
-<!-- Before publishing, search the community plugin directory (https://community.obsidian.md/plugins) and GitHub for similar plugins. Replace the null form below with a table when candidates exist. Sort rows alphabetically by plugin display name; link listed plugins to the store and unlisted ones to their repository. Add (my plugin) or (maintained by me) after the link where applicable. -->
-<!-- Use these columns: Plugin | Features | How `Table Pagination` differs. Keep cells short, with semicolon-separated fragments. Start each difference with the relationship to the other plugin, then what this one adds or omits. Use Supersedes for a retired or fully covered plugin, Extends for an active plugin it builds on, or a concrete relation such as Same goal as or Narrower than. -->
-<!-- Close a populated table with "Last searched for similar plugins on YYYY-MM-DD." When the search finds nothing, keep the sentence below and replace its date. The resources link stays first in either case. -->
+[My other Obsidian resources](https://mnaoumov.dev/obsidian/)
 
 | Plugin | Features | How `Table Pagination` differs |
 | --- | --- | --- |

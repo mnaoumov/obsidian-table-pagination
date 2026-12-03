@@ -9,7 +9,7 @@ import {
   it
 } from 'vitest';
 
-// Isolation: `npx vitest run --project integration-tests:desktop src/table-pagination.desktop.integration.test.ts`.
+// Isolation: `npx vitest run --project integration-tests:desktop src/table-pagination.cross-platform.integration.test.ts`, or `integration-tests:android` for a phone.
 //
 // Each step is its own short closure, and every wait runs in Node through `pollInObsidian`.
 
