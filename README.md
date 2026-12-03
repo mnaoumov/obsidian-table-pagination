@@ -44,7 +44,7 @@ Last searched for similar plugins on 2026-11-14.
 
 ## Installation
 
-The plugin is not available in [the official Community Plugins repository](https://community.obsidian.md) yet.
+The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/table-pagination).
 
 ### Beta versions
 
