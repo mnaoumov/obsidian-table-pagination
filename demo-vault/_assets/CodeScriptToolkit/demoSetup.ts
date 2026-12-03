@@ -13,6 +13,17 @@ import { Notice } from 'obsidian';
 const PLUGIN_ID = 'table-pagination';
 
 const GENERATED_FOLDER = 'Materials/Generated';
+const DEFAULT_PAGE_SIZE = 50;
+const DEFAULT_ROW_THRESHOLD = 200;
+
+// A prime step over a round modulus, so the generated populations look shuffled but stay the same every run.
+const POPULATION_STEP = 7919;
+const POPULATION_LIMIT = 1_000_000;
+
+/**
+ * Where a button opens a note.
+ */
+export type DemoMode = 'live-preview' | 'reading-view';
 
 /**
  * The settings a button can change.
@@ -24,14 +35,9 @@ export interface DemoSettings {
   readonly shouldPageInReadingView?: boolean;
 }
 
-/**
- * Where a button opens a note.
- */
-export type DemoMode = 'live-preview' | 'reading-view';
-
 const DEFAULT_SETTINGS: Required<DemoSettings> = {
-  pageSize: 50,
-  rowThreshold: 200,
+  pageSize: DEFAULT_PAGE_SIZE,
+  rowThreshold: DEFAULT_ROW_THRESHOLD,
   shouldPageInLivePreview: true,
   shouldPageInReadingView: true
 };
@@ -56,7 +62,7 @@ export async function openTableNote(app: App, rowCount: number, mode: DemoMode, 
 /**
  * Puts every setting back to the value a fresh install starts with.
  *
- * Manual equivalent: set each value back in **Settings -> Community plugins -> Table Pagination**.
+ * Manual equivalent: set each value back in **Settings -> Community plugins** -> `Table Pagination`.
  */
 export async function resetSettings(app: App): Promise<void> {
   await setSettings(app, DEFAULT_SETTINGS);
@@ -69,11 +75,11 @@ export async function resetSettings(app: App): Promise<void> {
  * change applies live -- no window reload, and no writing `data.json` behind a running plugin's back, which
  * it would overwrite from memory as it unloads.
  *
- * Manual equivalent: change the same fields in **Settings -> Community plugins -> Table Pagination**.
+ * Manual equivalent: change the same fields in **Settings -> Community plugins** -> `Table Pagination`.
  */
 export async function setSettings(app: App, settings: DemoSettings): Promise<void> {
   await configureCommunityPlugin({ app, pluginId: PLUGIN_ID, settings });
-  new Notice(`Table Pagination settings changed: ${JSON.stringify(settings)}. They are live -- no reload needed.`);
+  new Notice(`Settings changed: ${JSON.stringify(settings)}. They are live -- no reload needed.`);
 }
 
 function buildNote(rowCount: number, noteSettings?: DemoSettings): string {
@@ -87,7 +93,7 @@ function buildNote(rowCount: number, noteSettings?: DemoSettings): string {
   }
   lines.push(`# Table of ${String(rowCount)} rows`, '', 'A generated note with one big table.', '', '| # | City | Population | Note |', '| ---: | --- | ---: | --- |');
   for (let row = 1; row <= rowCount; row++) {
-    lines.push(`| ${String(row)} | City ${String(row)} | ${String((row * 7919) % 1_000_000)} | Row **${String(row)}** with *formatting* |`);
+    lines.push(`| ${String(row)} | City ${String(row)} | ${String((row * POPULATION_STEP) % POPULATION_LIMIT)} | Row **${String(row)}** with *formatting* |`);
   }
   lines.push('', 'The end of the note.', '');
   return lines.join('\n');
