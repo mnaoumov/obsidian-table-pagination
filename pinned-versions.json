@@ -48,6 +48,20 @@
       "manualCheck": "The check reads the exact re2js pin of the installed markdownlint, which moves only when a markdownlint-cli2 release pins a newer markdownlint. When it reads 2.8.7 or later, drop the override and this entry and re-run `npm audit`.",
       "section": "overrides",
       "why": "Clears GHSA-gg6h-894w-4m9c (RE2JS quadratic-time denial of service in lookbehind matching, >=2.2.0 <2.8.7). Reached only through markdownlint, whose newest release 0.42.0 pins re2js at the exact 2.8.6, and markdownlint-cli2 0.24.0 pins that markdownlint exactly in turn, so no bump reaches the fix. The toolkits reach it through their own markdownlint-cli2. 2.9.1 is the version markdownlint itself moved to upstream, so the forced minor is the one it is tested against. Never take the `npm audit fix --force` remedy: it downgrades the toolkit packages."
+    },
+    "glob": {
+      "check": "node -e \"const fs=require('node:fs');for(const p of ['@wdio/config','archiver-utils','linkinator'])console.log(JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).dependencies.glob)\"",
+      "expect": "^10.2.2\n^10.0.0\n^13.0.0",
+      "manualCheck": "Remove the override when every consumer admits glob >=14.0.2. Re-run npm audit and the project gate.",
+      "section": "overrides",
+      "why": "Clears minimatch GHSA-c859-jr93-m5j4 (and glob GHSA-3g3m-2fjr-6pw4), which reach this tree only through glob 10 and 13: @wdio/config, archiver-utils, linkinator still declare those majors on their newest release, and minimatch has no 9.x or 10.x fix. glob 14 depends on minimatch ^11.0.2, so the lock resolves the patched 11.0.8 or later. Every consumer calls the retained glob, globSync or sync API."
+    },
+    "@microsoft/eslint-plugin-sdl": {
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/eslint-plugin-obsidianmd/node_modules/@microsoft/eslint-plugin-sdl/package.json','utf8')).dependencies['eslint-plugin-n'])\"",
+      "expect": "17.10.3",
+      "manualCheck": "The check reads the eslint-plugin-n version @microsoft/eslint-plugin-sdl pins. When it is 17.22.0 or later the override and this entry can go.",
+      "section": "overrides",
+      "why": "Clears minimatch GHSA-c859-jr93-m5j4 (and GHSA-g3hv-75wg-m249): @microsoft/eslint-plugin-sdl 1.1.0, its newest release, exact-pins eslint-plugin-n 17.10.3, which depends on minimatch 9, and minimatch has no 9.x fix. eslint-plugin-n 17.24.0 is the same major and depends on no minimatch at all."
     }
   }
 }
