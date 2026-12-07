@@ -38,9 +38,11 @@ A copy of the vault ships with every release. You can access it via any of the f
 | Plugin | Features | How `Table Pagination` differs |
 | --- | --- | --- |
 | [`Dataview Pagination`](https://github.com/mnaoumov/obsidian-dataview-pagination) (my plugin) | Pages the tables and lists of `Dataview` queries | Same idea for a different source; pages native Markdown tables instead of query results |
+| [`Better Markdown Tables`](https://community.obsidian.md/plugins/selectable-tables) | Takes over drawing tables in Live Preview: draws only the rows near the screen, and adds spreadsheet-style cell selection, frozen rows and columns, and its own table editing | Works in Reading view too, where `Better Markdown Tables` leaves Obsidian's own tables, and keeps Obsidian's table editor; shows a big table a page at a time instead of drawing the rows as you scroll |
 | [`Enhanced tables`](https://community.obsidian.md/plugins/enhanced-tables) | Sorting, filtering and pagination for tables configured one by one, applied in Reading view after Obsidian renders the table | Narrower in features; pages every big table with no setup, in Live Preview too, and cuts the rows before Obsidian renders them, which is where the time goes |
+| [`Qing Shan Workbench`](https://community.obsidian.md/plugins/qing-shan-workbench) | Adds a filter bar to big tables in Reading view and opens a table in a full-screen grid that draws only the rows in view, with sorting, filtering and export | Narrower in features; speeds up the note itself rather than a separate view, by cutting the rows before Obsidian renders them, in Live Preview too |
 
-Last searched for similar plugins on 2026-11-14.
+Last searched for similar plugins on 2026-12-06.
 
 ## Installation
 
