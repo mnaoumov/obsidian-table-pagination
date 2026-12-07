@@ -68,7 +68,9 @@
     "wabt",
     "wasm",
     "wdio",
-    "wikilinks"
+    "wikilinks",
+    "edgedriver",
+    "geckodriver"
   ],
   "ignoreRegExpList": [
     "/GHSA(-[0-9a-z]{4}){3}/g"
