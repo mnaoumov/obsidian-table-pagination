@@ -40,9 +40,9 @@ describe('applyNoteSettings', () => {
 });
 
 describe('getNoteSettings', () => {
-  function lineGetter(text: string): (lineIndex: number) => string | undefined {
+  function lineGetter(text: string): (lineIndex: number) => null | string {
     const lines = text.split('\n');
-    return (lineIndex) => lines[lineIndex];
+    return (lineIndex) => lines[lineIndex] ?? null;
   }
 
   it('reads the override from the frontmatter', () => {

@@ -51,10 +51,10 @@ export function applyNoteSettings(settings: TablePaginationSettings, frontmatter
  * Frontmatter that is not valid YAML overrides nothing.
  *
  * @param settings - The plugin settings.
- * @param getLine - Returns the note's line at a 0-based index, or `undefined` past the end.
+ * @param getLine - Returns the note's line at a 0-based index, or `null` past the end.
  * @returns The settings for that note.
  */
-export function getNoteSettings(settings: TablePaginationSettings, getLine: (lineIndex: number) => string | undefined): TablePaginationSettings {
+export function getNoteSettings(settings: TablePaginationSettings, getLine: (lineIndex: number) => null | string): TablePaginationSettings {
   const yaml = readFrontmatterYaml(getLine);
   if (yaml === null) {
     return settings;

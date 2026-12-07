@@ -23,7 +23,10 @@ import {
 import type { CutResult } from '../table/markdown-tables.ts';
 import type { TablePaginationSettings } from '../table/note-settings.ts';
 
-import { cutTables } from '../table/markdown-tables.ts';
+import {
+  createLineGetter,
+  cutTables
+} from '../table/markdown-tables.ts';
 import {
   getNoteSettings,
   normalizePageSize
@@ -80,7 +83,7 @@ export class ReadingViewPaginationComponent extends ComponentEx {
       return text;
     }
     const lines = text.split('\n');
-    const settings = getNoteSettings(this.getSettings(), (lineIndex) => lines[lineIndex]);
+    const settings = getNoteSettings(this.getSettings(), createLineGetter(lines));
     if (!settings.shouldPageInReadingView) {
       return text;
     }
@@ -139,7 +142,7 @@ export class ReadingViewPaginationComponent extends ComponentEx {
     }
 
     const lines = cut.lines;
-    const pageSize = normalizePageSize(getNoteSettings(this.getSettings(), (lineIndex) => lines[lineIndex]).pageSize);
+    const pageSize = normalizePageSize(getNoteSettings(this.getSettings(), createLineGetter(lines)).pageSize);
     const child = new MarkdownRenderChild(el);
     context.addChild(child);
     new TablePager({

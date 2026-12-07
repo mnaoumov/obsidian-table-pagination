@@ -35,17 +35,17 @@ describe('splitCells', () => {
 describe('readFrontmatterYaml', () => {
   it('returns the YAML between the fences', () => {
     const lines = ['---', 'a: 1', 'b: 2', '---', 'text'];
-    expect(readFrontmatterYaml((index) => lines[index])).toBe('a: 1\nb: 2');
+    expect(readFrontmatterYaml((index) => lines[index] ?? null)).toBe('a: 1\nb: 2');
   });
 
   it('accepts the YAML document end marker and an empty frontmatter', () => {
-    expect(readFrontmatterYaml((index) => ['---', 'a: 1', '...'][index])).toBe('a: 1');
-    expect(readFrontmatterYaml((index) => ['---', '---'][index])).toBe('');
+    expect(readFrontmatterYaml((index) => ['---', 'a: 1', '...'][index] ?? null)).toBe('a: 1');
+    expect(readFrontmatterYaml((index) => ['---', '---'][index] ?? null)).toBe('');
   });
 
   it('returns null without an opening or a closing fence', () => {
-    expect(readFrontmatterYaml((index) => ['text', '---'][index])).toBeNull();
-    expect(readFrontmatterYaml((index) => ['---', 'a: 1'][index])).toBeNull();
+    expect(readFrontmatterYaml((index) => ['text', '---'][index] ?? null)).toBeNull();
+    expect(readFrontmatterYaml((index) => ['---', 'a: 1'][index] ?? null)).toBeNull();
   });
 });
 
