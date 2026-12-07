@@ -99,6 +99,16 @@ export function buildPageMarkdown(lines: readonly string[], table: MarkdownTable
 }
 
 /**
+ * Creates a line getter over a note's lines, for {@link readFrontmatterYaml}.
+ *
+ * @param lines - The note's lines.
+ * @returns A function that returns the line at a 0-based index, or `null` past the end.
+ */
+export function createLineGetter(lines: readonly string[]): (lineIndex: number) => null | string {
+  return (lineIndex) => lines[lineIndex] ?? null;
+}
+
+/**
  * Blanks every body row past the first page of each table that is longer than the threshold, keeping the line
  * count, so a renderer builds only the first page.
  *
@@ -174,10 +184,10 @@ export function findTables(lines: readonly string[]): MarkdownTable[] {
  * Reads the YAML of a note's frontmatter, line by line, so a caller holding a long document reads only the
  * frontmatter's lines.
  *
- * @param getLine - Returns the line at a 0-based index, or `undefined` past the end.
+ * @param getLine - Returns the line at a 0-based index, or `null` past the end.
  * @returns The frontmatter's YAML, or `null` when the note has no closed frontmatter.
  */
-export function readFrontmatterYaml(getLine: (lineIndex: number) => string | undefined): null | string {
+export function readFrontmatterYaml(getLine: (lineIndex: number) => null | string): null | string {
   const closingLine = findFrontmatterClosingLine(getLine);
   if (closingLine === null) {
     return null;
@@ -226,13 +236,13 @@ export function splitCells(line: string): string[] {
   return cells.map((value) => value.trim());
 }
 
-function findFrontmatterClosingLine(getLine: (lineIndex: number) => string | undefined): null | number {
+function findFrontmatterClosingLine(getLine: (lineIndex: number) => null | string): null | number {
   if (getLine(0)?.trimEnd() !== '---') {
     return null;
   }
   for (let lineIndex = 1;; lineIndex++) {
-    const line = getLine(lineIndex)?.trimEnd();
-    if (line === undefined) {
+    const line = getLine(lineIndex)?.trimEnd() ?? null;
+    if (line === null) {
       return null;
     }
     if (line === '---' || line === '...') {
@@ -242,7 +252,7 @@ function findFrontmatterClosingLine(getLine: (lineIndex: number) => string | und
 }
 
 function getFrontmatterEnd(lines: readonly string[]): number {
-  const closingLine = findFrontmatterClosingLine((lineIndex) => lines[lineIndex]);
+  const closingLine = findFrontmatterClosingLine(createLineGetter(lines));
   return closingLine === null ? 0 : closingLine + 1;
 }
 

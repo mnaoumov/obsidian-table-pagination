@@ -198,8 +198,8 @@ function buildState(params: LivePreviewPaginationParams, state: EditorState, edi
   }
 
   const doc = state.doc;
-  function getLine(lineIndex: number): string | undefined {
-    return lineIndex < doc.lines ? doc.line(lineIndex + 1).text : undefined;
+  function getLine(lineIndex: number): null | string {
+    return lineIndex < doc.lines ? doc.line(lineIndex + 1).text : null;
   }
   const settings = getNoteSettings(params.getSettings(), getLine);
   if (!settings.shouldPageInLivePreview) {
