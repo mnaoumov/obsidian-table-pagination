@@ -11,6 +11,10 @@ Follow the shared Obsidian workspace conventions.
 - `src/reading-view/reading-view-pagination-component.ts` patches `MarkdownPreviewRenderer.prototype.set` to cut the text before Obsidian parses it, remembers the last 16 cuts by their cut text, and a post-processor finds a cut table through `getSectionInfo` (its `text` is the cut text, `lineStart` the header line) and adds the pager.
 - `src/live-preview/live-preview-pagination.ts` is a `Prec.highest` `StateField` of block replace decorations over the big tables, which keeps Obsidian's own table widget from being built. **Edit table** adds the table's start to a list mapped through later changes, so that table goes back to Obsidian until the note is reopened.
 
+## Documentation site
+
+`https://mnaoumov.dev/obsidian-table-pagination/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on each release or a dispatch on `main`. A numbered vault-root note becomes `guides/<slug>/` with its number dropped (`01 Big tables.md` is `guides/big-tables/`), `00 Start.md` is the home page, and other notes are pages under `vault/`. Renaming a numbered note therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored.
+
 ## Measurements
 
 Measured on Obsidian 1.15.1 before the plugin was built: opening one 5,000-row table took 13.4 s in Reading view and 16.7 s in Live Preview, and the two hooks above, tried alone, cut that to 0.05 s and 0.57 s. With the whole plugin, `npm run test:integration:desktop:performance` measured 1.6 s and 1.5 s on a busy machine. Typing latency in a note with a big table is NOT fixed by either hook (Source mode has it too).
