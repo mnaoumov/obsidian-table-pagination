@@ -1,35 +1,75 @@
 # Table Pagination
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-table-pagination)](https://github.com/mnaoumov/obsidian-table-pagination/releases) [![GitHub downloads](https://img.shields.io/github/downloads/mnaoumov/obsidian-table-pagination/total)](https://github.com/mnaoumov/obsidian-table-pagination/releases) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-table-pagination?label=Obsidian)](https://github.com/mnaoumov/obsidian-table-pagination/blob/main/manifest.json) [![CI](https://img.shields.io/github/actions/workflow/status/mnaoumov/obsidian-table-pagination/ci.yml?branch=main&label=CI)](https://github.com/mnaoumov/obsidian-table-pagination/actions/workflows/ci.yml) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-table-pagination)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-table-pagination)](https://github.com/mnaoumov/obsidian-table-pagination/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27table-pagination%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/table-pagination) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-table-pagination?label=Obsidian)](https://github.com/mnaoumov/obsidian-table-pagination/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-table-pagination)
 
 Pages big Markdown tables in Reading view and Live Preview, so notes holding them open fast.
 
-Obsidian turns a Markdown table into HTML in one step whose cost grows with the square of its rows, so a note holding a table of a few thousand rows takes seconds to open, in Reading view and in Live Preview alike. `Table Pagination` shows any table over a row threshold (200 rows by default) one page at a time (50 rows by default), with first, previous, next and last buttons, a page number box and **Show all**. It cuts the extra rows before Obsidian renders them, so a note with a 5,000-row table opens in under 2 seconds instead of 13 to 17. The note itself is never changed. In Live Preview, **Edit table** hands the table back to Obsidian's table editor. A note can override every setting in its frontmatter, under `tablePagination`.
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-table-pagination/blob/HEAD/images/films/page-through-table.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-table-pagination/HEAD/images/films/page-through-table.png"><img src="images/films/page-through-table.gif" alt="A note with a 5,000-row table opens in Reading view one page at a time, and the pager steps to the next pages, the last page and back to the first" width="600"></picture></a>
+
+<!-- markdownlint-enable MD033 -->
+
+- A note with a 5,000-row table opens in under 2 seconds instead of 13 to 17.
+- Every table over 200 rows is shown 50 rows at a time, with no setup, in Reading view and in Live Preview.
+- First, previous, next and last buttons, a page number box and **Show all**.
+- The note itself is never changed: the extra rows are cut before Obsidian renders them.
+- Any note can override every setting in its own frontmatter.
+
+## Quick start
+
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/table-pagination) and enable it.
+2. Open a note holding a table of more than 200 rows: it opens at once, showing the first 50 rows and a pager under them.
+3. Page through it with the pager, or press **Show all** to see every row.
+
+The documentation is an interactive demo vault, with buttons that open big tables for real. You can open it by:
+
+1. [Browsing it online](https://mnaoumov.dev/obsidian-table-pagination/), with nothing installed.
+2. Running the `Table Pagination: Open demo vault` command, on desktop.
+3. Downloading `table-pagination-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-table-pagination/releases).
+
+## Feature tour
+
+### Reading view
+
+Obsidian turns a Markdown table into HTML in one step whose cost grows with the square of its rows, so a table of a few thousand rows takes seconds to open. `Table Pagination` shows any table over the row threshold one page at a time, and cuts the other rows before Obsidian renders them. Links to a heading below the table, and the outline, still land on the right line.
 
 <!-- markdownlint-disable MD033 -->
 
 <a href="https://github.com/mnaoumov/obsidian-table-pagination/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="A table of 5,000 rows shown one page at a time in Reading view" width="600"></a>
 
-<details>
-<summary>More screenshots</summary>
+<!-- markdownlint-enable MD033 -->
+
+More: [Big tables](https://mnaoumov.dev/obsidian-table-pagination/guides/big-tables/)
+
+### Live Preview
+
+In Live Preview the pager stands in for Obsidian's table editor, which is just as slow to build for a big table. **Edit table** hands the table back to Obsidian's editor until you open the note again, and Source mode always shows the raw text.
+
+<!-- markdownlint-disable MD033 -->
 
 <a href="https://github.com/mnaoumov/obsidian-table-pagination/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="The same table paged in Live Preview, with the Edit table button" width="600"></a>
 
-</details>
-
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+More: [Big tables](https://mnaoumov.dev/obsidian-table-pagination/guides/big-tables/)
 
-**The documentation is a demo vault.** Every feature has a note that explains what it does and why you would want it, with a button you can press to watch it happen.
+### Per-note settings
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+A note can override any setting for itself under the `tablePagination` key in its frontmatter: a different page size, a different threshold, or no paging at all in one mode.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+More: [Per-note settings](https://mnaoumov.dev/obsidian-table-pagination/guides/per-note-settings/)
 
-1. Running the `Table Pagination: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `table-pagination-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-table-pagination/releases). It unzips into a single `table-pagination-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+## Documentation
+
+- [Documentation](https://mnaoumov.dev/obsidian-table-pagination/): the demo vault as a website.
+- [Big tables](https://mnaoumov.dev/obsidian-table-pagination/guides/big-tables/): the pager, both modes, and how much faster a note opens.
+- [Per-note settings](https://mnaoumov.dev/obsidian-table-pagination/guides/per-note-settings/): overriding a setting in one note's frontmatter.
+- [Settings](https://mnaoumov.dev/obsidian-table-pagination/guides/settings/): every setting and its default.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `table-pagination`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-table-pagination/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-table-pagination/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-table-pagination/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-table-pagination).
 
 ## See also
 
@@ -43,32 +83,6 @@ A copy of the vault ships with every release. You can access it via any of the f
 | [`Qing Shan Workbench`](https://community.obsidian.md/plugins/qing-shan-workbench) | Adds a filter bar to big tables in Reading view and opens a table in a full-screen grid that draws only the rows in view, with sorting, filtering and export | Narrower in features; speeds up the note itself rather than a separate view, by cutting the rows before Obsidian renders them, in Live Preview too |
 
 Last searched for similar plugins on 2026-12-06.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/table-pagination).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-table-pagination).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `table-pagination`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
