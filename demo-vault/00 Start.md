@@ -24,7 +24,7 @@ Every button in this vault also states its **manual equivalent**, so you learn t
 | Note | What it covers |
 | --- | --- |
 | [01 Big tables](<./01 Big tables.md>) | Paging in Reading view and Live Preview, the pager, and Edit table. |
-| [02 Per-note settings](<./02 Per-note settings.md>) | Overriding any setting for one note through its frontmatter. |
+| [02 Per-note settings](<./02 Per-note settings.md>) | Overriding any setting for one note through its properties (the YAML frontmatter at the top of the note). |
 | [03 Settings](<./03 Settings.md>) | Every setting, by the key it is stored under in `data.json`. |
 
 ## Materials

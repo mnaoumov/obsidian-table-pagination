@@ -14,7 +14,7 @@ Pages big Markdown tables in Reading view and Live Preview, so notes holding the
 - Every table over 200 rows is shown 50 rows at a time, with no setup, in Reading view and in Live Preview.
 - First, previous, next and last buttons, a page number box and **Show all**.
 - The note itself is never changed: the extra rows are cut before Obsidian renders them.
-- Any note can override every setting in its own frontmatter.
+- Any note can override every setting in its own properties (the YAML frontmatter at the top of the note).
 
 ## Quick start
 
@@ -56,7 +56,7 @@ More: [Big tables](https://mnaoumov.dev/obsidian-table-pagination/guides/big-tab
 
 ### Per-note settings
 
-A note can override any setting for itself under the `tablePagination` key in its frontmatter: a different page size, a different threshold, or no paging at all in one mode.
+A note can override any setting for itself under the `tablePagination` key in its properties: a different page size, a different threshold, or no paging at all in one mode.
 
 More: [Per-note settings](https://mnaoumov.dev/obsidian-table-pagination/guides/per-note-settings/)
 
@@ -64,7 +64,7 @@ More: [Per-note settings](https://mnaoumov.dev/obsidian-table-pagination/guides/
 
 - [Documentation](https://mnaoumov.dev/obsidian-table-pagination/): the demo vault as a website.
 - [Big tables](https://mnaoumov.dev/obsidian-table-pagination/guides/big-tables/): the pager, both modes, and how much faster a note opens.
-- [Per-note settings](https://mnaoumov.dev/obsidian-table-pagination/guides/per-note-settings/): overriding a setting in one note's frontmatter.
+- [Per-note settings](https://mnaoumov.dev/obsidian-table-pagination/guides/per-note-settings/): overriding a setting in one note's properties.
 - [Settings](https://mnaoumov.dev/obsidian-table-pagination/guides/settings/): every setting and its default.
 - [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `table-pagination`) are hidden by default.
 - [Changelog](https://github.com/mnaoumov/obsidian-table-pagination/blob/HEAD/CHANGELOG.md)
