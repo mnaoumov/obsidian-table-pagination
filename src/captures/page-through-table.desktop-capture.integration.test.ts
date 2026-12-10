@@ -79,12 +79,19 @@ beforeAll(async () => {
       // The note and its pager are the subject, so both sidebars give the frame to them.
       app.workspace.leftSplit.collapse();
       app.workspace.rightSplit.collapse();
-      // The frontmatter is not what the frame is about.
-      app.vault.setConfig('propertiesInDocument', 'hidden');
     },
     timeoutInMilliseconds: WAIT_TIMEOUT_IN_MILLISECONDS,
     timeoutMessage: 'the staged note never became readable',
     until: (isPresent: boolean): boolean => isPresent,
+    vaultPath: vaultPath()
+  });
+
+  await evalInObsidian({
+    async callback({ lib: { useVaultConfig } }): Promise<void> {
+      // The frontmatter is not what the frame is about. Set through the harness rather than `vault.setConfig`,
+      // So a late `vault.reloadConfig` cannot undo it before the shots.
+      await useVaultConfig({ values: { propertiesInDocument: 'hidden' } });
+    },
     vaultPath: vaultPath()
   });
 });
