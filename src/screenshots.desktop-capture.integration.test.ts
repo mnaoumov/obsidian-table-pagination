@@ -119,9 +119,10 @@ async function shoot(index: number): Promise<void> {
 
 async function showThirdPage(mode: string, containerSelector: string): Promise<void> {
   await evalInObsidian({
-    async callback({ app, modeName, notePath }): Promise<void> {
-      // The frontmatter is not what the frame is about.
-      app.vault.setConfig('propertiesInDocument', 'hidden');
+    async callback({ app, lib: { useVaultConfig }, modeName, notePath }): Promise<void> {
+      // The frontmatter is not what the frame is about. Set through the harness rather than `vault.setConfig`,
+      // So a late `vault.reloadConfig` cannot undo it before the shots.
+      await useVaultConfig({ values: { propertiesInDocument: 'hidden' } });
       const file = app.vault.getFileByPath(notePath);
       if (!file) {
         throw new Error(`No ${notePath}.`);

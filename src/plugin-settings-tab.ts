@@ -50,7 +50,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
       }),
       this.settingEx({
         desc: createFragment((f) => {
-          f.appendText('How many rows a page of a paged table shows. A note can override every setting here in its frontmatter, under ');
+          f.appendText('How many rows a page of a paged table shows. A note can override every setting here in its properties, under ');
           appendCodeBlock(f, 'tablePagination');
           f.appendText(', for example ');
           appendCodeBlock(f, 'shouldPageInReadingView: false');
