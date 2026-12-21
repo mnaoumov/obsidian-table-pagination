@@ -1,7 +1,6 @@
 {
   "name": "table-pagination",
   "version": "1.0.0",
-  "description": "Pages big Markdown tables in Reading view and Live Preview, so notes holding them open fast.",
   "type": "module",
   "main": "main.js",
   "keywords": [],
