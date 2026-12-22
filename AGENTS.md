@@ -13,7 +13,7 @@ Follow the shared Obsidian workspace conventions.
 
 ## Documentation site
 
-`https://mnaoumov.dev/obsidian-table-pagination/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on each release or a dispatch on `main`. A numbered vault-root note becomes `guides/<slug>/` with its number dropped (`01 Big tables.md` is `guides/big-tables/`), `00 Start.md` is the home page, and other notes are pages under `vault/`. Renaming a numbered note therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored.
+`https://mnaoumov.dev/obsidian-table-pagination/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on a dispatch on `main`. A CI release starts that dispatch itself: the `obsidian-plugin-release.yml` 16.3.0 caller in `release.yml` needs `actions: write` for it, because a release published with the workflow token fires no `release` event. The `release` trigger stays for a tag pushed by a local `npm run release`. A numbered vault-root note becomes `guides/<slug>/` with its number dropped (`01 Big tables.md` is `guides/big-tables/`), `00 Start.md` is the home page, and other notes are pages under `vault/`. Renaming a numbered note therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored.
 
 ## Measurements
 
