@@ -42,13 +42,6 @@
       "section": "overrides",
       "why": "Clears GHSA-ggr8-5vv4-36mx (stack exhaustion merging recursive object graphs), patched in 8.0.0. @wdio/utils declares ^7.0.3 up to 9.30, and obsidian-integration-testing pins webdriverio 9.27.0, so no direct bump reaches it and `npm audit fix --force` only offers a downgrade of obsidian-integration-testing to 1.1.2. The forced major is safe for these consumers: 8.0.0 breaks by renaming the mergeInfo system and aligning the customization shorthand, and both surfaces were measured to behave identically on 7.1.6 and 8.0.1 in the exact shapes the tree uses -- @wdio/config's `deepmergeCustom` with a `mergeArrays` handler reading `meta.key` and returning `utils.actions.defaultMerge`, and webdriver's `deepmergeCustom({ mergeArrays: false })`. A scan of the whole installed tree found no other binding than `deepmerge` and `deepmergeCustom`."
     },
-    "re2js": {
-      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/markdownlint/package.json','utf8')).dependencies.re2js)\"",
-      "expect": "2.8.6",
-      "manualCheck": "The check reads the exact re2js pin of the installed markdownlint, which moves only when a markdownlint-cli2 release pins a newer markdownlint. When it reads 2.8.7 or later, drop the override and this entry and re-run `npm audit`.",
-      "section": "overrides",
-      "why": "Clears GHSA-gg6h-894w-4m9c (RE2JS quadratic-time denial of service in lookbehind matching, >=2.2.0 <2.8.7). Reached only through markdownlint, whose newest release 0.42.0 pins re2js at the exact 2.8.6, and markdownlint-cli2 0.24.0 pins that markdownlint exactly in turn, so no bump reaches the fix. The toolkits reach it through their own markdownlint-cli2. 2.9.1 is the version markdownlint itself moved to upstream, so the forced minor is the one it is tested against. Never take the `npm audit fix --force` remedy: it downgrades the toolkit packages."
-    },
     "glob": {
       "check": "node -e \"const fs=require('node:fs');for(const p of ['@wdio/config','archiver-utils','linkinator'])console.log(JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).dependencies.glob)\"",
       "expect": "^10.2.2\n^10.0.0\n^13.0.0",
@@ -62,6 +55,34 @@
       "manualCheck": "The check reads the eslint-plugin-n version @microsoft/eslint-plugin-sdl pins. When it is 17.22.0 or later the override and this entry can go.",
       "section": "overrides",
       "why": "Clears minimatch GHSA-c859-jr93-m5j4 (and GHSA-g3hv-75wg-m249): @microsoft/eslint-plugin-sdl 1.1.0, its newest release, exact-pins eslint-plugin-n 17.10.3, which depends on minimatch 9, and minimatch has no 9.x fix. eslint-plugin-n 17.24.0 is the same major and depends on no minimatch at all."
+    },
+    "@mnaoumov/obsidian-lib": {
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['@mnaoumov/obsidian-lib'])\"",
+      "expect": "^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0 || ^13.0.0",
+      "manualCheck": "Remove the override when obsidian-dev-toolkit peer-accepts ^14.0.0.",
+      "section": "overrides",
+      "why": "Points the peer @mnaoumov/obsidian-dev-toolkit declares at the root obsidian-lib 14, so the dependency sweep can float to it. obsidian-dev-toolkit 16.3.0 peer-requires obsidian-lib up to ^13.0.0, so npm refuses the tree without it. The toolkit bundles its own copy of obsidian-lib into the integration test plugin and uses no API that 14.0.0 removed (the broken-link-candidates and misplaced-attachment modules), and this plugin uses neither module."
+    },
+    "parse5": {
+      "section": "overrides",
+      "why": "Clears GHSA-wp8c-jm64-5g84 (parse5 >=7.0.0 <8.1.1, denial of service through incorrect low-surrogate pairing, patched in 8.1.1): 8 high findings, and the directory preview scan of 2026-12-21 flagged it. Reached only through dev tooling: obsidian-integration-testing 19 -> webdriverio -> cheerio 1.2.0 (and its parse5-htmlparser2-tree-adapter 7 and parse5-parser-stream 7), which declare parse5 ^7. Even the newest obsidian-integration-testing reaches cheerio 1.2.0, so no direct bump gets there. 8.x is ESM-only; webdriverio loads cheerio as ESM, and cheerio.load parsed a lone-surrogate document under the override.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/cheerio/package.json','utf8')).dependencies.parse5)\"",
+      "expect": "^7.3.0",
+      "manualCheck": "Remove the override when cheerio declares parse5 ^8.1.1 or later, or when obsidian-integration-testing no longer reaches cheerio 1.2. Re-run npm audit and the integration suites."
+    },
+    "satteri": {
+      "section": "devDependencies",
+      "why": "Held on 0.11 (tilde) so the sweep does not float it to 0.12.0 (published 2026-12-21), which npm cannot resolve: @mnaoumov/typescript-dev-toolkit 15.5.0 declares the optional peer satteri ^0.10.5 || ^0.11.6, and @astrojs/markdown-satteri 0.5.0 depends on satteri ^0.11.7.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/typescript-dev-toolkit/package.json','utf8')).peerDependencies.satteri)\"",
+      "expect": "^0.10.5 || ^0.11.6",
+      "manualCheck": "Go back to a caret range once typescript-dev-toolkit peer-accepts satteri ^0.12.0 (and @astrojs/markdown-satteri depends on it). Re-run the sweep and the docs build."
+    },
+    "sass-embedded": {
+      "section": "devDependencies",
+      "why": "Held at ~1.109.0 rather than a caret, so update-npm-deps.ps1 does not float it to 2: vite 8 (reached through astro, vitest and @mnaoumov/obsidian-dev-toolkit) declares the optional peer sass-embedded ^1.70.0, and npm refuses the tree with 2.x in it (2026-12-17).",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/vite/package.json','utf8')).peerDependencies['sass-embedded'])\"",
+      "expect": "^1.70.0",
+      "manualCheck": "When vite's peer range admits sass-embedded 2, put the range back to a caret, let the sweep float it, and delete this entry."
     }
   }
 }
