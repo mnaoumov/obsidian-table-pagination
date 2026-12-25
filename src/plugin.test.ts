@@ -56,13 +56,13 @@ describe('Plugin', () => {
     expect(Plugin.prototype).toBeInstanceOf(ObsidianPlugin);
   });
 
-  it('registers the report bug command, the open demo vault command and the Live Preview extension', async () => {
+  it('registers the community commands, the open demo vault command and the Live Preview extension', async () => {
     const plugin = new Plugin(app, manifest);
     const addCommandSpy = vi.spyOn(plugin, 'addCommand');
     const registerEditorExtensionSpy = vi.spyOn(plugin, 'registerEditorExtension');
     await plugin.onload();
     const ids = addCommandSpy.mock.calls.map(([command]) => command.id);
-    expect(ids.slice(ids.indexOf('report-bug'))).toStrictEqual(['report-bug', 'open-demo-vault']);
+    expect(ids.slice(ids.indexOf('report-bug'))).toStrictEqual(['report-bug', 'request-feature', 'start-discussion', 'open-demo-vault']);
     expect(registerEditorExtensionSpy).toHaveBeenCalledTimes(1);
     plugin.unload();
   });
