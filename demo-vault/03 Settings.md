@@ -19,7 +19,7 @@ Find them in Obsidian under **Settings → Community plugins → `Table Paginati
 
 The change applies live, with no reload.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Page every table over 20 rows, 5 rows a page
 ---
@@ -30,7 +30,7 @@ Manual equivalent: set **Row threshold** to 20 and **Page size** to 5 in the set
 
 Open a button in [01 Big tables](<./01 Big tables.md>) now and the pages are 5 rows long. When you are done, put the settings back:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Restore the default settings
 ---

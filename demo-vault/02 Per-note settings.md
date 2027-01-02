@@ -16,7 +16,7 @@ A value of the wrong type is ignored, and the plugin setting applies.
 
 This note has 1,000 rows, pages of 10, and is never paged in Reading view.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open a table with its own settings in Live Preview
 ---

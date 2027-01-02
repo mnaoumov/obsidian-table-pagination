@@ -12,7 +12,7 @@ The note itself is never changed: the rows are only hidden from the renderer.
 
 ## Reading view
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open a table of 2,000 rows in Reading view
 ---
@@ -25,7 +25,7 @@ Everything after the table keeps its place: links to a heading below the table, 
 
 ## Live Preview
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open a table of 2,000 rows in Live Preview
 ---
