@@ -8,7 +8,7 @@ A note holding one big Markdown table opens slowly in Obsidian: a table of 5,000
 
 Below this paragraph is a **code button** — a captioned rectangle. It is not a picture of a button: **clicking it runs the code**, and the result appears underneath it. The `</>` toggle beside the caption reveals the code it runs, so nothing here is a black box.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open a note with a table of 5,000 rows in Reading view
 ---
